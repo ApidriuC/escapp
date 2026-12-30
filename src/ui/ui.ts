@@ -36,7 +36,7 @@ export class Ui {
   constructor(private readonly store: Store) {
     $('#title .logo').innerHTML = `${$('#loading .logo').innerHTML}<span class="jumper"><i></i></span>`
     document.addEventListener('click', (e) => {
-      const button = (e.target as HTMLElement).closest<HTMLElement>('button')
+      const button = (e.target as HTMLElement).closest<HTMLElement>('button, a')
       if (!button) return
       this.onSound('press')
       button.blur()
@@ -47,7 +47,7 @@ export class Ui {
       else if (button.id === 'pause-button') this.onPause()
     })
     document.addEventListener('pointerover', (e) => {
-      const button = (e.target as HTMLElement).closest?.('button')
+      const button = (e.target as HTMLElement).closest?.('button, a')
       if (e.pointerType === 'mouse' && button && !button.contains(e.relatedTarget as Node)) this.onSound('hover')
     })
     document.addEventListener('input', (e) => {
@@ -84,7 +84,7 @@ export class Ui {
     if (!this.screen || !e.key.startsWith('Arrow')) return
     const active = document.activeElement as HTMLInputElement
     if (active?.type === 'range' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return
-    const items = [...$(`#${this.screen}`).querySelectorAll<HTMLElement>('button:not(:disabled), input')]
+    const items = [...$(`#${this.screen}`).querySelectorAll<HTMLElement>('button:not(:disabled), input, a')]
     if (!items.length) return
     e.preventDefault()
     const step = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1, at = items.indexOf(active)
