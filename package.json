@@ -1,0 +1,33 @@
+{
+  "name": "escapp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "dev": "vite --port 5193 --strictPort",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build",
+    "preview": "vite preview --port 5194 --strictPort",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/alfa-slab-one": "^6.0.1",
+    "@fontsource/bangers": "^6.0.1",
+    "@fontsource/bungee": "^6.0.1",
+    "@fontsource/comic-neue": "^6.0.0",
+    "@fontsource/lobster": "^6.0.1",
+    "@fontsource/luckiest-guy": "^6.0.0",
+    "@fontsource/righteous": "^6.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/three": "^0.188.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
